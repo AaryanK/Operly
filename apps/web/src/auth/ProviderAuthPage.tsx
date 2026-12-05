@@ -157,7 +157,7 @@ function ProviderStack({ googleId, google, allowFederation = false }: { googleId
   return <div className="operly-provider-stack"><GoogleButton id={googleId} onCredential={google} bootstrap={bootstrap} /><DiscordButton />{allowFederation && <DragonZpyderButton available={bootstrap?.dragonzpyder_sso_available === true} />}</div>;
 }
 
-function CentralLoginEntry() {
+function CentralLoginEntry({ signup = false }: { signup?: boolean } = {}) {
   const [available, setAvailable] = useState<boolean | null>(null);
   useEffect(() => {
     let active = true;
@@ -169,7 +169,7 @@ function CentralLoginEntry() {
   if (pendingInvite()) return null;
   return <div className="operly-provider-stack">
     <DragonZpyderButton available={available === true} />
-    {available === true && <p>Use your DragonZpyder email and password or Google account. You will return to Operly with your existing workspace permissions.</p>}
+    {available === true && <p>{signup ? "Use an existing DragonZpyder account or continue with Google to create one when registration is available. Return to Operly to access or create your workspaces." : "Use your DragonZpyder email and password or Google account. You will return to Operly with your existing workspace permissions."}</p>}
     {available === false && <p role="status">DragonZpyder sign-in is temporarily unavailable. Existing unmigrated Operly accounts may still sign in below.</p>}
   </div>;
 }
@@ -272,6 +272,7 @@ function Signup() {
         <span className="minimal-kicker">CREATE ACCOUNT</span>
         <h1>{pendingInvite() ? "Create your account & join" : "Create your Personal Operly"}</h1>
         <p>{pendingInvite() ? "Your workspace invitation will be accepted after authentication." : "Start with a private Personal Operly, then create or join workspaces whenever you need them."}</p>
+        <CentralLoginEntry signup />
         <ProviderStack googleId="google-signup-current" google={google} />
         <Divider />
         <label className="minimal-field"><span>Name</span><input name="name" autoComplete="name" maxLength={200} required /></label>
