@@ -118,10 +118,12 @@ async def run_personal_harness(
 ) -> PersonalAgentResult:
     if not context.is_personal or not context.user_id or not session_id:
         raise DragonZpyderPersonalUnavailable("Live Personal authority is required")
-    endpoint = _endpoint()
+    from packages.agent_runtime.generic_agent_api import enabled as generic_enabled
+    generic=generic_enabled()
+    endpoint = None if generic else _endpoint()
     token = os.getenv("OPERLY_DRAGONZPYDER_PERSONAL_AGENT_TOKEN", "")
     service_proof = os.getenv("OPERLY_DRAGONZPYDER_MCP_SERVICE_SECRET", "")
-    if len(token) < 40 or len(service_proof) < 40:
+    if (not generic and len(token) < 40) or len(service_proof) < 40:
         raise DragonZpyderPersonalUnavailable("Private delegation secrets are missing")
     base = os.getenv("PUBLIC_BASE_URL", "").rstrip("/")
     bearer, approved = await issue_personal_delegation(
@@ -138,6 +140,18 @@ async def run_personal_harness(
         "mcp_access_token": bearer,
         "approved_tool_names": sorted(approved),
     }
+    if generic:
+        from packages.agent_runtime.generic_agent_api import run_generic
+        try:
+            response=await run_generic(tenant_id="personal",subject_id=context.user_id,
+                conversation_id=conversation_id,run_id=run_id,prompt=message,
+                bearer=bearer,approved=approved)
+        except (RuntimeError,ValueError) as error:
+            raise DragonZpyderPersonalUnavailable("Generic harness unavailable or outcome unconfirmed") from error
+        return PersonalAgentResult(message=response["answer"][:16000],
+            capability_calls=tuple(name for name in response["successful_tools"] if name.startswith("operly_"))[:40],
+            run_id=run_id,error_code=None if response["status"]=="completed" else "agent_incomplete",
+            execution_receipts=sanitize_execution_receipts(response))
     try:
         async with httpx.AsyncClient(
             timeout=100, follow_redirects=False, trust_env=False,
