@@ -69,10 +69,12 @@ async def run_workspace_harness(
     if (not context.is_workspace or not context.workspace_id or not context.user_id
             or not session_id or context.is_guest_workspace):
         raise DragonZpyderWorkspaceUnavailable("Full Workspace membership required")
-    url = _endpoint()
+    from packages.agent_runtime.generic_agent_api import enabled as generic_enabled
+    generic=generic_enabled()
+    url = None if generic else _endpoint()
     service = os.getenv("OPERLY_DRAGONZPYDER_PERSONAL_AGENT_TOKEN", "").strip()
     proof = os.getenv("OPERLY_DRAGONZPYDER_MCP_SERVICE_SECRET", "").strip()
-    if len(service) < 40 or len(proof) < 40:
+    if (not generic and len(service) < 40) or len(proof) < 40:
         raise DragonZpyderWorkspaceUnavailable("Workspace service identity not configured")
     base = os.getenv("PUBLIC_BASE_URL", "").rstrip("/")
     bearer, approved = await issue_workspace_delegation(
@@ -90,6 +92,19 @@ async def run_workspace_harness(
         "mcp_access_token": bearer,
         "approved_tool_names": sorted(approved),
     }
+    if generic:
+        from packages.agent_runtime.generic_agent_api import run_generic
+        from packages.agent_runtime.dragonzpyder_personal import sanitize_execution_receipts
+        try:
+            response=await run_generic(tenant_id=context.workspace_id,subject_id=context.user_id,
+                conversation_id=conversation_id,run_id=run_id,prompt=message,
+                bearer=bearer,approved=approved)
+        except (RuntimeError,ValueError) as error:
+            raise DragonZpyderWorkspaceUnavailable("Generic harness unavailable or outcome unconfirmed") from error
+        return WorkspaceAgentResult(message=response["answer"][:16000],run_id=run_id,
+            capability_calls=tuple(name for name in response["successful_tools"] if name.startswith("operly_"))[:40],
+            error_code=None if response["status"]=="completed" else "agent_incomplete",
+            execution_receipts=sanitize_execution_receipts(response))
     try:
         async with httpx.AsyncClient(timeout=100, follow_redirects=False, trust_env=False) as client:
             reply = await client.post(url, json=payload, headers={

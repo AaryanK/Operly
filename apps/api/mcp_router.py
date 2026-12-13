@@ -411,6 +411,7 @@ async def mcp_endpoint(
     payload: dict,
     authorization: str | None = Header(default=None),
     service_proof: str | None = Header(default=None, alias="X-Operly-Agent-Service"),
+    delegated_service_proof: str | None = Header(default=None, alias="X-Delegated-Service-Proof"),
     protocol_version: str | None = Header(default=None, alias="MCP-Protocol-Version"),
     routed_method: str | None = Header(default=None, alias="Mcp-Method"),
     routed_name: str | None = Header(default=None, alias="Mcp-Name"),
@@ -428,6 +429,13 @@ async def mcp_endpoint(
             status_code=400,
         )
     method = body_method or header_method
+    # A provider-neutral header is an alias for the same independently
+    # configured service proof; it never bypasses live session validation.
+    if isinstance(delegated_service_proof,str):
+        import hmac
+        if isinstance(service_proof,str) and not hmac.compare_digest(service_proof,delegated_service_proof):
+            raise HTTPException(401,"Conflicting delegated service proofs")
+        service_proof=delegated_service_proof
     context = await _request_context(request, authorization, db, service_proof)
 
     if method == "notifications/initialized":
