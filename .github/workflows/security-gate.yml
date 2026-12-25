@@ -107,6 +107,8 @@ jobs:
           python -m unittest tests.test_security_hardening -v
           python -m unittest tests.test_pre_agent_runtime_gate -v
           python -m unittest tests.test_pre_agent_runtime_security -v
+      - name: Verify PDF dependency roundtrip
+        run: python -m unittest tests.test_pdf_dependency_contract -v
       - name: Validate Sandbox Runner syntax
         run: node --check apps/sandbox_runner/server.mjs
 
