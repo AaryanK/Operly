@@ -12,17 +12,17 @@ from playwright.sync_api import Page, sync_playwright
 WEB_ROOT = Path(__file__).resolve().parents[1]
 DIST_ROOT = WEB_ROOT / "dist"
 
-PUBLIC_ROUTES = {
-    "/": "Get everyday business work",
-    "/login": "Welcome back",
-    "/signup": "Create your Operly account",
-    "/verify-email": "Check your inbox",
-    "/forgot-password": "Reset your password",
-    "/reset-password": "Choose a new password",
-    "/onboarding": "Tell us about your business.",
-    "/privacy": "Privacy Policy",
-    "/terms": "Terms of Service",
-}
+PUBLIC_ROUTES = dict([
+    ("/", "Get everyday business work"),
+    ("/login", "Welcome back"),
+    ("/signup", "Create your Operly account"),
+    ("/verify-email", "Check your inbox"),
+    ("/forgot-password", "Reset your password"),
+    ("/reset-password", "Choose a new password"),
+    ("/onboarding", "Tell us about your business."),
+    ("/privacy", "Privacy Policy"),
+    ("/terms", "Terms of Service"),
+])
 
 VIEWPORTS = [
     (320, 800),

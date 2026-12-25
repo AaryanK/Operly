@@ -13,6 +13,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
+from uuid import uuid4
 
 from playwright.sync_api import sync_playwright, expect
 
@@ -43,6 +44,8 @@ def run():
     server = ThreadingHTTPServer(("127.0.0.1", 0), StaticHandler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}"
+    # Browser-only fixture; generated per run and never sent to a remote host.
+    fixture_credential = str(uuid4())
 
     def fixture(context, *, signed_in=False, create_response=201):
         state = {"signed_in": signed_in, "posts": [], "requests": []}
@@ -117,13 +120,13 @@ def run():
                 page.get_by_role("button", name="Sign in and continue").click()
                 expect(page).to_have_url(base + "/login")
                 page.get_by_label("Email", exact=True).fill("owner@example.invalid")
-                page.get_by_label("Password", exact=True).fill("Synthetic-only-123")
+                page.get_by_label("Password", exact=True).fill(fixture_credential)
                 page.get_by_role("button", name="Sign in", exact=True).click()
                 expect(page).to_have_url(base + "/onboarding")
                 expect(page.get_by_role("heading", name="Review daily sales")).to_be_visible()
                 expect(page.get_by_label("Business name")).to_have_value("Sample Bakery")
                 expect(page.get_by_role("button", name="Create my business workspace")).to_be_visible()
-                assert state["posts"] == [("/api/auth/login", {"email": "owner@example.invalid", "password": "Synthetic-only-123"})]
+                assert state["posts"] == [("/api/auth/login", {"email": "owner@example.invalid", "password": fixture_credential})]
                 page.get_by_role("button", name="Create my business workspace").click()
                 expect(page.get_by_role("heading", name="Sample Bakery is ready to open")).to_be_visible()
                 expect(page.get_by_role("link", name="Open workspace")).to_have_attribute("href", f"/channels/{WORKSPACE_ID}")
@@ -156,8 +159,8 @@ def run():
                 expect(page.get_by_role("link", name="Preview your first business task before signing up")).to_have_attribute("href", "/onboarding")
                 page.get_by_label("Name", exact=True).fill("Synthetic Owner")
                 page.get_by_label("Email", exact=True).fill("owner@example.invalid")
-                page.get_by_label("Password", exact=True).fill("Synthetic-only-123")
-                page.get_by_label("Confirm password", exact=True).fill("Synthetic-only-123")
+                page.get_by_label("Password", exact=True).fill(fixture_credential)
+                page.get_by_label("Confirm password", exact=True).fill(fixture_credential)
                 page.get_by_role("button", name="Create account", exact=True).click()
                 expect(page).to_have_url(base + "/verify-email")
                 page.get_by_label("Verification code").fill("123456")
@@ -178,10 +181,10 @@ def run():
                 page.goto(base + "/login#invite=fixture-invite")
                 expect(page.get_by_text("Sign in to accept your workspace invitation.")).to_be_visible()
                 page.get_by_label("Email", exact=True).fill("owner@example.invalid")
-                page.get_by_label("Password", exact=True).fill("Synthetic-only-123")
+                page.get_by_label("Password", exact=True).fill(fixture_credential)
                 page.get_by_role("button", name="Sign in", exact=True).click()
                 expect(page).to_have_url(base + "/channels/invited-workspace")
-                assert state["posts"] == [("/api/auth/login", {"email": "owner@example.invalid", "password": "Synthetic-only-123"}), ("/api/workspace-os/invitation/accept", {"token": "fixture-invite"})]
+                assert state["posts"] == [("/api/auth/login", {"email": "owner@example.invalid", "password": fixture_credential}), ("/api/workspace-os/invitation/accept", {"token": "fixture-invite"})]
                 assert page.evaluate("(key) => sessionStorage.getItem(key)", DRAFT_KEY) is None
                 context.close()
                 print("Business onboarding browser smoke passed: landing, preview, three viewport widths, login/email verification, invite precedence, explicit workspace request and uncertain-write recovery.")

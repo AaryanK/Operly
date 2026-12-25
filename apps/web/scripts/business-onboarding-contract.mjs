@@ -23,7 +23,7 @@ for (const [outcome] of OUTCOMES) {
 assert.equal(starterPreview("sales").rows[2][1], "$420");
 
 // Session-local draft only; roundtrip, expiration, invalid values and restricted fields.
-assert.equal(saveBusinessDraft({...draft, secret: "not retained"}, storage, now), true);
+assert.equal(saveBusinessDraft({...draft, secret: { fixture: true }}, storage, now), true);
 assert.deepEqual(readBusinessDraft(storage, now + 1), draft);
 assert.equal(JSON.parse(memory.get(BUSINESS_DRAFT_KEY)).secret, undefined);
 assert.equal(readBusinessDraft(storage, now + 30 * 60 * 1000 + 1), null);
