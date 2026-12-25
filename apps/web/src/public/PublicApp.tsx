@@ -120,13 +120,13 @@ function PublicFooter() {
 function RuntimePreview() {
   return (
     <div className="runtime-card operly-runtime-preview">
-      <div className="runtime-preview-head"><div><span className="runtime-pill"><i /> Operating</span><small>OPERLY runtime</small></div><span className="runtime-window-dots"><i /><i /><i /></span></div>
+      <div className="runtime-preview-head"><div><span className="runtime-pill"><i /> Example preview</span><small>Illustrative sample · not running</small></div><span className="runtime-window-dots"><i /><i /><i /></span></div>
       <div className="runtime-request"><small>Request</small><p>“Find the leads that need follow-up, draft the messages, and show me anything that needs approval.”</p></div>
       <div className="runtime-workflow">
         <article><header><span>Business operation</span><small>authorized chain</small></header><div className="runtime-chain"><b>Context</b><i>→</i><b>CRM</b><i>→</i><b>Gmail</b><i>→</i><b>Approval</b></div></article>
         <article><header><span>Software construction</span><small>persistent lifecycle</small></header><div className="runtime-chain"><b>Prompt</b><i>→</i><b>Plan</b><i>→</i><b>Source</b><i>→</i><b>Preview</b></div></article>
       </div>
-      <div className="runtime-status"><span><i>✓</i> Context loaded</span><span><i>✓</i> Authority resolved</span><span><i>◉</i> Approval boundary active</span></div>
+      <div className="runtime-status"><span>Example data</span><span>Authorization needed</span><span>Review before action</span></div>
     </div>
   );
 }
@@ -148,16 +148,16 @@ function Landing() {
       <header className="react-public-header">
         <Brand />
         <nav><a href="#capabilities">Capabilities</a><a href="#studio">Studio</a><a href="#control">Control</a><a href="#use-cases">Use cases</a></nav>
-        <div className="public-header-actions"><a className="secondary-button" href="/login">Sign in</a><a className="primary-button" href="/signup">Get started</a></div>
+        <div className="public-header-actions"><a className="secondary-button" href="/login">Sign in</a><a className="primary-button" href="/onboarding">Get started</a></div>
       </header>
 
       <main>
         <section className="react-hero">
           <div className="public-hero-copy">
-            <span className="public-status-chip"><i /> Give AI somewhere to operate</span>
-            <h1>AI shouldn’t just answer. <em>It should operate.</em></h1>
-            <p>OPERLY gives AI persistent context, authorized capabilities, connected services and a real software workspace—so it can move from understanding work to getting it done.</p>
-            <div className="hero-actions"><a className="primary-button hero-button" href="/signup">Start using OPERLY <span>→</span></a><a className="hero-text-link" href="#capabilities">Explore the operating layer</a></div>
+            <span className="public-status-chip"><i /> Your business, your tools</span>
+            <h1>Get everyday business work <em>done with AI.</em></h1>
+            <p>Start with one task that matters to your business: organize appointments, review sales, follow up with customers or plan a website. Keep the software you use and choose what to connect.</p>
+            <div className="hero-actions"><a className="primary-button hero-button" href="/onboarding">Set up my business <span>→</span></a><a className="hero-text-link" href="#use-cases">Explore everyday tasks</a></div>
             <div className="hero-proof"><span>Persistent context</span><span>Connected tools</span><span>Business operations</span><span>Software construction</span><span>Human approvals</span></div>
           </div>
           <RuntimePreview />
@@ -205,7 +205,7 @@ function Landing() {
           <div className="request-grid"><span>Check my calendar and email and tell me what needs attention.</span><span>Look through our leads and prepare the follow-ups.</span><span>Build a website for this business and let me keep editing it with you.</span><span>Read this attachment, understand the customer and update their record.</span><span>Use the tools available in this workspace to finish this task.</span><span>Take this software project, find the bug, fix it and validate the build.</span></div>
         </section>
 
-        <section className="public-cta"><span className="eyebrow">One operating layer</span><h2>Stop giving AI isolated prompts.</h2><p>Bring together context, models, tools, approvals and business operations inside one authorized system.</p><div><a className="primary-button hero-button" href="/signup">Get started with OPERLY →</a><a className="secondary-button" href="/login">Sign in</a></div></section>
+        <section className="public-cta"><span className="eyebrow">One operating layer</span><h2>Stop giving AI isolated prompts.</h2><p>Bring together context, models, tools, approvals and business operations inside one authorized system.</p><div><a className="primary-button hero-button" href="/onboarding">Set up my business →</a><a className="secondary-button" href="/login">Sign in</a></div></section>
       </main>
       <PublicFooter />
     </div>

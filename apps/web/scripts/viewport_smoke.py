@@ -13,13 +13,13 @@ WEB_ROOT = Path(__file__).resolve().parents[1]
 DIST_ROOT = WEB_ROOT / "dist"
 
 PUBLIC_ROUTES = {
-    "/": "Give AI somewhere to",
+    "/": "Get everyday business work",
     "/login": "Welcome back",
     "/signup": "Create your Operly account",
     "/verify-email": "Check your inbox",
     "/forgot-password": "Reset your password",
     "/reset-password": "Choose a new password",
-    "/onboarding": "Welcome to OPERLY",
+    "/onboarding": "Tell us about your business.",
     "/privacy": "Privacy Policy",
     "/terms": "Terms of Service",
 }

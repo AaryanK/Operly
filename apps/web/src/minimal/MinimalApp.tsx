@@ -2,11 +2,12 @@ import { FormEvent, ReactNode, useEffect, useMemo, useRef, useState } from "reac
 
 import { api, ApiError } from "../api";
 import { OperlyMark } from "../ui/OperlyMark";
+import { readBusinessDraft, clearBusinessDraft } from "../public/businessSetup";
 
 const AUTH_FLOW_KEY = "operly:minimal-auth-flow";
 const INVITE_FLOW_KEY = "operly:workspace-invite";
 
-type AuthFlow = { email?: string; challenge_id?: string };
+type AuthFlow = { email?: string; challenge_id?: string; intent?: "business" };
 type AuthBootstrap = { google_client_id?: string | null; google_nonce?: string | null };
 type Workspace = { id: string; name: string; role: string; current: boolean };
 type InviteInfo = { invitation_id: string; workspace_id: string; workspace_name: string; role: string; targeted: boolean; expires_at: string; status: string };
@@ -185,7 +186,9 @@ function VerifyEmail() {
     setBusy(true); setError("");
     try {
       await bootstrapAuth(); await api("/auth/verify-email", { method: "POST", body: JSON.stringify(token ? { token } : { challenge_id: flow.challenge_id, email: flow.email, code }) });
-      const next = await acceptPendingInvite(); go(next || "/account");
+      const next = await acceptPendingInvite();
+      if (next) { clearBusinessDraft(); go(next); }
+      else go(flow.intent === "business" || readBusinessDraft() ? "/onboarding" : "/account");
     } catch (caught) { setError(errorMessage(caught, "Verification failed")); } finally { setBusy(false); }
   };
   useEffect(() => { if (token && !attempted.current) { attempted.current = true; void verify(); } }, [token]);

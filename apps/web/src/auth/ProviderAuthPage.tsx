@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 
 import { api, ApiError } from "../api";
 import { OperlyMark } from "../ui/OperlyMark";
+import { readBusinessDraft, clearBusinessDraft } from "../public/businessSetup";
 
 const AUTH_FLOW_KEY = "operly:minimal-auth-flow";
 const INVITE_FLOW_KEY = "operly:workspace-invite";
@@ -23,7 +24,7 @@ function captureInvite() {
   return token || sessionStorage.getItem(INVITE_FLOW_KEY) || "";
 }
 function pendingInvite() { return sessionStorage.getItem(INVITE_FLOW_KEY) || ""; }
-function writeAuthFlow(flow: { email?: string; challenge_id?: string }) {
+function writeAuthFlow(flow: { email?: string; challenge_id?: string; intent?: "business" }) {
   sessionStorage.setItem(AUTH_FLOW_KEY, JSON.stringify(flow));
 }
 function errorMessage(error: unknown, fallback: string) {
@@ -39,9 +40,10 @@ async function acceptPendingInvite() {
   sessionStorage.removeItem(INVITE_FLOW_KEY);
   return result.next;
 }
-async function finishAuthentication() {
+async function finishAuthentication(newBusinessAccount = false) {
   const next = await acceptPendingInvite();
-  go(next || "/channels/@me");
+  if (next) { clearBusinessDraft(); go(next); return; }
+  go(newBusinessAccount || readBusinessDraft() ? "/onboarding" : "/channels/@me");
 }
 
 function discordError() {
@@ -68,8 +70,8 @@ function PasswordField({ name, label, autoComplete }: { name: string; label: str
     <label className="minimal-field">
       <span>{label}</span>
       <div className="minimal-password-wrap">
-        <input name={name} type={visible ? "text" : "password"} autoComplete={autoComplete} minLength={12} required />
-        <button type="button" onClick={() => setVisible((value) => !value)}>{visible ? "Hide" : "Show"}</button>
+        <input name={name} aria-label={label} type={visible ? "text" : "password"} autoComplete={autoComplete} minLength={12} required />
+        <button type="button" aria-label={`${visible ? "Hide" : "Show"} ${label.toLowerCase()}`} onClick={() => setVisible((value) => !value)}>{visible ? "Hide" : "Show"}</button>
       </div>
     </label>
   );
@@ -215,7 +217,7 @@ function Login() {
       <form className="minimal-card" onSubmit={submit}>
         <span className="minimal-kicker">SIGN IN</span>
         <h1>Welcome back</h1>
-        <p>{pendingInvite() ? "Sign in to accept your workspace invitation." : "Sign in to your Personal Operly or any workspace you belong to."}</p>
+        <p>{pendingInvite() ? "Sign in to accept your workspace invitation." : "Sign in to your Operly account and open a business workspace you belong to."}</p>
         <CentralLoginEntry />
         <p className="minimal-card-links">If your account has not been migrated, use your existing Operly sign-in below.</p>
         <ProviderStack googleId="google-login-current" google={google} />
@@ -240,7 +242,7 @@ function Signup() {
     setBusy(true); setError("");
     try {
       await api("/auth/google", { method: "POST", body: JSON.stringify({ credential }) });
-      await finishAuthentication();
+      await finishAuthentication(true);
     } catch (caught) {
       setError(errorMessage(caught, "Google account creation failed"));
       setBusy(false);
@@ -258,7 +260,7 @@ function Signup() {
         method: "POST",
         body: JSON.stringify({ display_name: form.get("name"), email: form.get("email"), password: form.get("password") }),
       });
-      writeAuthFlow({ email: result.email, challenge_id: result.challenge_id });
+      writeAuthFlow({ email: result.email, challenge_id: result.challenge_id, intent: "business" });
       go("/verify-email");
     } catch (caught) {
       setError(errorMessage(caught, "Account creation failed"));
@@ -270,8 +272,9 @@ function Signup() {
     <AuthShell>
       <form className="minimal-card" onSubmit={submit}>
         <span className="minimal-kicker">CREATE ACCOUNT</span>
-        <h1>{pendingInvite() ? "Create your account & join" : "Create your Personal Operly"}</h1>
-        <p>{pendingInvite() ? "Your workspace invitation will be accepted after authentication." : "Start with a private Personal Operly, then create or join workspaces whenever you need them."}</p>
+        <h1>{pendingInvite() ? "Create your account & join" : "Create your Operly account"}</h1>
+        <p>{pendingInvite() ? "Your workspace invitation will be accepted after authentication." : "Create an account first, then set up your business workspace. You choose which tools to connect; no migration is required."}</p>
+        {!pendingInvite() && <p><a href="/onboarding">Preview your first business task before signing up</a></p>}
         <CentralLoginEntry signup />
         <ProviderStack googleId="google-signup-current" google={google} />
         <Divider />

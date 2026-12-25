@@ -7,6 +7,7 @@ import { PersonalProfile, WorkspaceSummary } from "../app/types";
 import { OperlyMark } from "../ui/OperlyMark";
 import { useThemePreference } from "../ui/theme";
 import { WorkspaceOSPanel } from "./WorkspaceOSPanel";
+import { readBusinessDraft } from "../public/businessSetup";
 
 const PersonalHome = lazy(() => import("../account/PersonalHome").then((module) => ({ default: module.PersonalHome })));
 const WorkspaceOperly = lazy(() => import("../workspace/WorkspaceOperly").then((module) => ({ default: module.WorkspaceOperly })));
@@ -122,6 +123,9 @@ export function WorkspaceSafeApp({ pathname }: { pathname: string }) {
       ]);
       setProfile(nextProfile);
       setWorkspaces(nextWorkspaces);
+      // Provider redirects can land here after a local business-preview handoff.
+      // Never override an explicit workspace destination or create anything automatically.
+      if (["/channels/@me", "/account"].includes(window.location.pathname) && readBusinessDraft()) go("/onboarding");
     } catch {
       go("/login");
     } finally {
@@ -256,6 +260,7 @@ export function WorkspaceSafeApp({ pathname }: { pathname: string }) {
             <summary onClick={(event) => prepareWorkspaceMenu(event.currentTarget)}>Account</summary>
             <div className="workspace-lite-menu-panel">
               <button type="button" onClick={(event) => { closeParentMenu(event.currentTarget); openAccountSettings("account"); }}>User settings</button>
+              <a href="/onboarding">Set up a business</a>
               <button type="button" onClick={(event) => { closeParentMenu(event.currentTarget); openAccountSettings("workspaces"); }}>Create workspace</button>
               <a href="/account" onClick={(event) => { event.preventDefault(); closeParentMenu(event.currentTarget); navigate("/account"); }}>All workspaces</a>
               <button type="button" onClick={(event) => { closeParentMenu(event.currentTarget); void load(); }}>Refresh workspace list</button>
@@ -272,7 +277,8 @@ export function WorkspaceSafeApp({ pathname }: { pathname: string }) {
               <span className="workspace-lite-kicker">YOUR OPERLY</span>
               <h1>Workspaces</h1>
               <p>{workspaces.length ? "Select a workspace to continue, or create another one." : "Create your first workspace to give a team, project, or community its own shared Operly boundary."}</p>
-              <button className="workspace-lite-button workspace-lite-button-primary" type="button" onClick={() => openAccountSettings("workspaces")}>Create workspace</button>
+              <a className="workspace-lite-button workspace-lite-button-primary" href="/onboarding">Set up a business</a>
+              <button className="workspace-lite-button" type="button" onClick={() => openAccountSettings("workspaces")}>Create workspace</button>
             </section>
             <div className="workspace-lite-grid">
               {workspaces.map((workspace) => <button className="workspace-lite-card" key={workspace.id} disabled={busy} onClick={() => void switchWorkspace(workspace.id)}><span className="workspace-lite-card-icon workspace-lite-initials">{workspace.name.trim().slice(0, 2).toUpperCase()}</span><span><strong>{workspace.name}</strong><small>{workspace.role}{workspace.current ? " · current session" : ""}</small></span></button>)}

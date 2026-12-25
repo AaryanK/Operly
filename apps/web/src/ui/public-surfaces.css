@@ -1605,3 +1605,41 @@ body { margin: 0; }
 @media (max-width: 900px) {
   .admin-react-shell aside nav button { min-height: 52px; }
 }
+
+/* Business-first onboarding: accessible, local preview, no live execution. */
+.business-setup-page { min-height: 100vh; padding: 16px clamp(14px, 4vw, 56px); background: #0e111a; color: #f5f6fb; }
+.business-setup-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:15px; max-width:1100px; margin:0 auto 32px; }
+.business-setup-header .public-brand { color:#f5f6fb; }
+.business-setup-header .public-brand small { color:#c1c6d7; font-size:12px; }
+.business-setup-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; max-width:1100px; margin:0 auto; align-items:start; }
+.business-setup-card { min-width:0; padding:clamp(18px,3vw,30px); background:#171b28; border:1px solid #42485a; border-radius:20px; overflow-wrap:anywhere; }
+.business-setup-card h1,.business-setup-card h2 { margin:6px 0 12px; font-size:clamp(24px,3vw,34px); line-height:1.15; }
+.business-setup-card p,.business-privacy-copy { color:#c6cbd8; line-height:1.55; }
+.business-setup-card .eyebrow { font-size:12px; color:#c4a7ff; }
+.business-setup-form,.business-setup-request { display:grid; gap:16px; margin-top:24px; }
+.business-setup-form > label,.business-setup-request { display:grid; gap:7px; font-weight:600; }
+.business-required { color:#c6cbd8; font-size:12px; font-weight:400; }
+.business-setup-form input:not([type=checkbox]),.business-setup-form select,.business-setup-request textarea { width:100%; min-width:0; min-height:44px; padding:10px 12px; font:inherit; color:#f5f6fb; border:1px solid #687087; border-radius:9px; background:#101521; box-sizing:border-box; }
+.business-setup-form input::placeholder { color:#aeb4c4; opacity:1; }
+.business-setup-form fieldset { min-width:0; margin:0; padding:12px; border:1px solid #596174; border-radius:10px; }
+.business-setup-form fieldset legend { padding:0 5px; font-weight:600; }
+.business-setup-tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.business-setup-tools label { display:flex; align-items:center; gap:8px; min-height:44px; padding:4px; font-size:14px; }
+.business-setup-tools input { flex:none; width:18px; height:18px; accent-color:#c4a7ff; }
+.business-setup-page :focus-visible { outline:3px solid #d7c3ff; outline-offset:3px; }
+.business-setup-page .primary-button,.business-setup-page .secondary-button { min-height:44px; display:inline-flex; padding:11px 16px; align-items:center; justify-content:center; font:inherit; font-weight:700; text-align:center; text-decoration:none; border:1px solid #a99cc7; border-radius:10px; white-space:normal; cursor:pointer; }
+.business-setup-page .primary-button { color:#160e26; background:#c4a7ff; }
+.business-setup-page .secondary-button { color:#f5f6fb; background:#22283a; }
+.business-setup-page button:disabled { opacity:.6; cursor:not-allowed; }
+.business-preview-table { overflow-x:auto; margin:22px 0; border:1px solid #50576a; border-radius:10px; }
+.business-preview-table table { border-collapse:collapse; width:100%; table-layout:fixed; text-align:left; color:#f5f6fb; }
+.business-preview-table caption { padding:10px; color:#c6cbd8; font-size:12px; text-align:left; }
+.business-preview-table th,.business-preview-table td { padding:12px; border-top:1px solid #50576a; overflow-wrap:anywhere; }
+.business-preview-table th { background:#282d40; }
+.business-setup-request textarea { resize:vertical; }
+.business-setup-actions { display:grid; gap:12px; border-top:1px solid #50576a; padding-top:18px; margin-top:22px; }
+.business-setup-actions p,.business-privacy-copy { font-size:13px; margin:0; }
+.business-setup-page .minimal-error a,.business-setup-footer a { color:#d7c3ff; text-decoration:underline; }
+.business-setup-footer { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; padding:32px 0; color:#c6cbd8; font-size:13px; }
+@media(max-width:780px) { .business-setup-grid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:420px) { .business-setup-tools { grid-template-columns:minmax(0,1fr); } .business-setup-page { padding-inline:12px; } .business-setup-header { margin-bottom:18px; } .business-preview-table th,.business-preview-table td { padding:8px; } }
