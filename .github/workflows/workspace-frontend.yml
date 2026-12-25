@@ -9,6 +9,13 @@ on:
       - "apps/web/package-lock.json"
       - "apps/web/scripts/workspace-safe-contract.mjs"
       - "apps/web/scripts/frontend-contract.mjs"
+      - "apps/web/scripts/business-onboarding-contract.mjs"
+      - "apps/web/scripts/business-onboarding-smoke.py"
+      - "apps/web/src/app/**"
+      - "apps/web/src/auth/**"
+      - "apps/web/src/minimal/**"
+      - "apps/web/src/public/**"
+      - "apps/web/src/ui/public-surfaces.css"
       - "apps/web/src/admin/**"
       - "apps/web/src/api.ts"
       - "apps/web/src/main.tsx"
@@ -25,6 +32,13 @@ on:
       - "apps/web/package-lock.json"
       - "apps/web/scripts/workspace-safe-contract.mjs"
       - "apps/web/scripts/frontend-contract.mjs"
+      - "apps/web/scripts/business-onboarding-contract.mjs"
+      - "apps/web/scripts/business-onboarding-smoke.py"
+      - "apps/web/src/app/**"
+      - "apps/web/src/auth/**"
+      - "apps/web/src/minimal/**"
+      - "apps/web/src/public/**"
+      - "apps/web/src/ui/public-surfaces.css"
       - "apps/web/src/admin/**"
       - "apps/web/src/api.ts"
       - "apps/web/src/main.tsx"
@@ -42,7 +56,7 @@ permissions:
 jobs:
   workspace-frontend:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -73,3 +87,16 @@ jobs:
       - name: Verify bundle split contract
         working-directory: apps/web
         run: npm run test:bundle
+
+      - name: Set up Python for browser qualification
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Install browser test runtime
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+
+      - name: Exercise business onboarding in Chromium
+        run: python apps/web/scripts/business-onboarding-smoke.py
