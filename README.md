@@ -1,31 +1,30 @@
 # Operly
 
-**Governed business execution, powered by DragonZpyder intelligence.**
+**Business operations for people and AI agents.**
 
-Operly is the business application and workspace capability platform: it owns business tenants, memberships, data, integrations, application-specific workflows, policies, approvals, idempotency, audit and deterministic execution through its Kernel. DragonZpyder is the intended shared intelligence layer for agent reasoning, model routing, native computing, Personal identity and general-purpose agent objectives.
+Operly is a business operating workspace designed to help teams organize work, connect services, automate authorized operations and establish a digital presence that both customers and compatible external agents can use.
 
-A human or authorized agent should be able to express an objective and discover only the business capabilities permitted in the current workspace. The model does not grant itself authority; Operly independently enforces live scope, schema, approval and execution policy. Web, Discord, MCP and workflow entry points should converge on these same contracts rather than create separate AI engines.
+[Website](https://operly.dragonzpyder.xyz/) · [Get started](https://operly.dragonzpyder.xyz/signup) · [Repository instructions](AGENTS.md) · [Issues](https://github.com/AaryanK/Operly/issues)
 
-**[Platform boundary and migration rules](docs/dragonzpyder-platform-boundary.md) · [Repository instructions](AGENTS.md) · [DragonZpyder universal harness](https://github.com/AaryanK/DragonZpyder/blob/develop/docs/universal-harness-v4.md)**
+Powered by DragonZpyder Industries.
 
-> The web-chat adapter delegates exclusively to DragonZpyder when this change is deployed; Discord and queued legacy work require separate migration. See [web cutover notes](docs/dragonzpyder-web-intelligence-cutover.md).
+## Product direction
 
-> The intended target is one DragonZpyder intelligence harness with Operly as a governed business client and capability provider. This does not assert that legacy Operly intelligence routes have been retired or that identity migration is complete. The implementation notes below describe existing and transitional structures; inspect current source, CI, flags and deployed SHAs for actual availability.
-
----
-
-## Start here — contributors and coding agents
-
-This README explains Operly's purpose and implementation. Before changing the repository, understand the shared product vision and the business authority boundary.
-
-| Read in this order | What you will learn |
+| Area | Direction |
 | --- | --- |
-| 1. [AGENTS.md](AGENTS.md) | Mandatory repository-level development instructions and guardrails. |
-| 2. [Platform boundary](docs/dragonzpyder-platform-boundary.md) | Operly's business responsibilities, DragonZpyder's intelligence responsibilities and safe migration rules. |
-| 3. [DragonZpyder Universal Harness V4](https://github.com/AaryanK/DragonZpyder/blob/develop/docs/universal-harness-v4.md) | Shared product vision, target intelligence architecture, roadmap and acceptance criteria. |
-| 4. [Kernel](packages/kernel/), [security](packages/security/), [API entry point](apps/api/main.py) | Current implementation and authority enforcement. |
+| Business workspace | Business profiles, roles, organization data and authorized integrations |
+| Digital presence | Websites, applications and customer portals backed by authoritative business data |
+| Customer operations | Appointment booking, service and product catalogs, customer communication and follow-ups |
+| Business automation | Marketing, administration, scheduling and durable workflows with activity and approvals |
+| Agent-accessible services | Business-controlled MCP capabilities over authorized APIs; discoverable by compatible clients without granting implicit execution authority |
 
-Inspect the relevant code, tests and current pull requests before making changes. Consult current upstream documentation and relevant open-source implementations when changing foundational infrastructure. Reuse shared DragonZpyder intelligence rather than introduce competing agent runtimes; preserve Operly's business authority. Distinguish planned, implemented, tested and deployed capabilities, and update the documentation when verified behavior or architectural decisions change.
+**Development status:** the repository includes authenticated workspaces, governed capability execution, integrations, plugins, durable workflows and MCP foundations. Complete website creation, customer portals, booking/catalog experiences and capability publication are product objectives; they should not be assumed to be generally available without end-to-end release evidence. Operly's business-facing experience remains valuable even without external AI-driven customer acquisition.
+
+## Engineering approach
+
+The deterministic Kernel owns business tenancy, membership, data, policies, approvals, idempotency, audit and application-specific execution. External intelligence may propose actions; Operly independently resolves the principal, scope, permission and policy for every effect. Authentication to an external service never confers implicit business authority.
+
+Start with [AGENTS.md](AGENTS.md), [Kernel](packages/kernel/), [security](packages/security/) and the [API entry point](apps/api/main.py). Inspect current source, tests and deployment receipts rather than treating roadmap statements or CI as production evidence.
 
 ## Current snapshot
 
@@ -466,6 +465,8 @@ The source tree currently contains account, admin, auth, workspace, workspace-li
 
 Frontend contract scripts cover the general application contract plus workspace tools, Agent Computer, workflow and bundle behavior.
 
+The checked-in 512px logo in `apps/web/public/operly-logo.png` is served unchanged by Vite. The lossless source is retained at `apps/web/assets/operly-logo-source.png`. To regenerate it, copy the source to the public asset and run `apps/web/scripts/optimize_logo.py` in a separate development environment with a reviewed, patched Pillow release. The production API does not install the unused Pillow, pypdf, python-pptx or reportlab packages; the isolated Computer VM has its own independently provisioned libraries.
+
 ---
 
 # Local development
@@ -549,7 +550,7 @@ The manifest parser retains all historical modes, including reserved `platform_n
 
 # Future directions
 
-The accepted direction is documented in [the platform boundary](docs/dragonzpyder-platform-boundary.md) and [DragonZpyder V4](https://github.com/AaryanK/DragonZpyder/blob/develop/docs/universal-harness-v4.md). Operly should deepen governed business capabilities, plugin interoperability, workspace workflows and auditability while migrating general agent reasoning, model routing, Personal intelligence and native computer execution to DragonZpyder. Preserve business policy and compatibility during migration. Do not revive a competing agent runtime.
+Prioritize business onboarding, operational workflows, a consistent digital presence and authorized publication of business capabilities over duplicating general-purpose intelligence infrastructure. Validate human-facing services and agent-facing APIs against the same business records. Expand supported MCP integrations, permission management, auditability and reliable customer workflows incrementally. Where migration or experimental features are incomplete, preserve verified compatibility and report the limitation.
 
 ---
 
@@ -601,4 +602,4 @@ When documentation disagrees with the current tree, inspect:
 
 ## One-sentence architecture
 
-**Operly provides governed business capabilities and durable application workflows through a deterministic Kernel; DragonZpyder supplies the shared agent intelligence, and Operly independently enforces business authority for every effect.**
+**Operly provides governed business capabilities and durable application workflows through a deterministic Kernel and independently enforces business authority for every effect.**

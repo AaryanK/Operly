@@ -27,13 +27,9 @@ RUN pip install --no-cache-dir -r requirements.lock && pip check
 COPY . .
 COPY --from=web-build /web/dist /app/apps/web/dist
 
-# The source logo is intentionally kept lossless in the repository. Production
-# only renders it at UI/social-preview sizes, so ship a bounded optimized copy
-# into the canonical React bundle.
-RUN python apps/web/scripts/optimize_logo.py \
-    apps/web/public/operly-logo.png \
-    apps/web/dist/operly-logo.png \
-    && chown -R operly:operly /app
+# Vite copies the checked-in optimized apps/web/public/operly-logo.png.
+# No image/document processing packages are installed in the API image.
+RUN chown -R operly:operly /app
 
 USER 10001:10001
 
