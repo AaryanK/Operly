@@ -104,14 +104,14 @@ function useGoogleButton(containerId: string, onCredential: (credential: string)
 }
 
 function Brand() {
-  return <a className="public-brand" href="/"><OperlyMark className="public-brand-mark" /><span><strong>OPERLY</strong><small>AI operating layer</small></span></a>;
+  return <a className="public-brand" href="/"><OperlyMark className="public-brand-mark" /><span><strong>OPERLY</strong><small>Business operating workspace</small></span></a>;
 }
 
 function PublicFooter() {
   return (
     <footer className="react-public-footer">
-      <div><Brand /><p>Persistent context, governed capabilities, real operations.</p></div>
-      <nav><a href="#capabilities">Capabilities</a><a href="#control">Control</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://dragonzpyder.xyz/" target="_blank" rel="noreferrer">Dragonzpyder Industries</a></nav>
+      <div><Brand /><p>Business operations, customer experience and authorized automation.</p></div>
+      <nav><a href="#capabilities">Capabilities</a><a href="#control">Control</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><span>Powered by DragonZpyder Industries</span></nav>
       <span>© 2026 OPERLY</span>
     </footer>
   );
@@ -120,22 +120,23 @@ function PublicFooter() {
 function RuntimePreview() {
   return (
     <div className="runtime-card operly-runtime-preview">
-      <div className="runtime-preview-head"><div><span className="runtime-pill"><i /> Operating</span><small>OPERLY runtime</small></div><span className="runtime-window-dots"><i /><i /><i /></span></div>
-      <div className="runtime-request"><small>Request</small><p>“Find the leads that need follow-up, draft the messages, and show me anything that needs approval.”</p></div>
+      <div className="runtime-preview-head"><div><span className="runtime-pill"><i /> Example workflow</span><small>OPERLY workspace</small></div><span className="runtime-window-dots"><i /><i /><i /></span></div>
+      <div className="runtime-request"><small>Request</small><p>“Find customers waiting for follow-up, prepare messages and show me what needs approval.”</p></div>
       <div className="runtime-workflow">
         <article><header><span>Business operation</span><small>authorized chain</small></header><div className="runtime-chain"><b>Context</b><i>→</i><b>CRM</b><i>→</i><b>Gmail</b><i>→</i><b>Approval</b></div></article>
-        <article><header><span>Software construction</span><small>persistent lifecycle</small></header><div className="runtime-chain"><b>Prompt</b><i>→</i><b>Plan</b><i>→</i><b>Source</b><i>→</i><b>Preview</b></div></article>
+        <article><header><span>Digital presence</span><small>website workflow</small></header><div className="runtime-chain"><b>Prompt</b><i>→</i><b>Plan</b><i>→</i><b>Source</b><i>→</i><b>Preview</b></div></article>
       </div>
-      <div className="runtime-status"><span><i>✓</i> Context loaded</span><span><i>✓</i> Authority resolved</span><span><i>◉</i> Approval boundary active</span></div>
+      <div className="runtime-status"><span><i>✓</i> Business context</span><span><i>✓</i> Scoped access</span><span><i>◉</i> Approval checkpoint</span></div>
     </div>
   );
 }
 
 const capabilityCards = [
-  { icon: "↗", eyebrow: "01 / Connect", title: "Work across connected services", body: "Bring Gmail, Calendar, Discord, CRM, business records and other authorized services into one operating environment.", tags: ["Google Workspace", "Discord", "CRM", "Channels"] },
-  { icon: "⌁", eyebrow: "02 / Context", title: "Persistent understanding", body: "Conversations, company state, projects and history become retrievable context instead of disappearing between prompts.", tags: ["Conversations", "History", "Projects", "Business state"] },
-  { icon: "◆", eyebrow: "03 / Act", title: "Turn intent into operations", body: "Agents discover and invoke only the capabilities authorized for the current person, workspace and surface.", tags: ["Actions", "Approvals", "Capabilities", "Agent runtime"] },
-  { icon: "◎", eyebrow: "04 / Access", title: "Use the same operating layer anywhere", body: "Reach the same governed capability layer from Operly, connected channels, APIs and compatible external AI clients.", tags: ["Operly AI", "MCP", "API", "External AI"] },
+  { icon: "↗", eyebrow: "Connect", title: "Bring your business online", body: "Connect supported business services and channels. Our direction includes business profiles, service catalogs, websites and customer portals.", tags: ["Business profiles", "Websites", "Customer portals"] },
+  { icon: "⌁", eyebrow: "Organize", title: "Keep customer work in one place", body: "Use authorized business records, customer communications and connected calendars to coordinate work. Booking and catalog experiences are part of the product roadmap.", tags: ["Customers", "Bookings", "Catalogs"] },
+  { icon: "◆", eyebrow: "Operate", title: "Automate the repetitive work", body: "Compose supported workflows for administrative tasks, follow-ups and operations under your workspace's permissions and approval policies.", tags: ["Workflows", "Communication", "Approvals"] },
+  { icon: "◎", eyebrow: "Discover", title: "Make your services agent-accessible", body: "Publish eligible business capabilities through governed MCP interfaces as support expands. Compatible human and agent clients should use the same authoritative business data.", tags: ["MCP", "Business APIs", "Scoped access"] },
+
 ];
 
 function Landing() {
@@ -154,29 +155,29 @@ function Landing() {
       <main>
         <section className="react-hero">
           <div className="public-hero-copy">
-            <span className="public-status-chip"><i /> Give AI somewhere to operate</span>
-            <h1>AI shouldn’t just answer. <em>It should operate.</em></h1>
-            <p>OPERLY gives AI persistent context, authorized capabilities, connected services and a real software workspace—so it can move from understanding work to getting it done.</p>
-            <div className="hero-actions"><a className="primary-button hero-button" href="/signup">Start using OPERLY <span>→</span></a><a className="hero-text-link" href="#capabilities">Explore the operating layer</a></div>
-            <div className="hero-proof"><span>Persistent context</span><span>Connected tools</span><span>Business operations</span><span>Software construction</span><span>Human approvals</span></div>
+            <span className="public-status-chip"><i /> Business operations platform</span>
+            <h1>Run your business. <em>Be ready for the agentic web.</em></h1>
+            <p>Operly brings together business workspaces, connected tools and authorized automation. Our goal is to help businesses operate online, serve customers and make the services they choose accessible to both people and compatible AI agents.</p>
+            <div className="hero-actions"><a className="primary-button hero-button" href="/signup">Start using OPERLY <span>→</span></a><a className="hero-text-link" href="#capabilities">Explore business capabilities</a></div>
+            <div className="hero-proof"><span>Business workspaces</span><span>Connected tools</span><span>Workflow automation</span><span>Human approvals</span></div>
           </div>
           <RuntimePreview />
         </section>
 
         <section id="capabilities" className="public-section public-capability-section">
-          <div className="public-section-intro"><span className="eyebrow">The capability layer</span><h2>Give AI more than a chat box. <em>Give it capabilities.</em></h2><p>Context, tools, business services and software projects sit behind one governed operating layer. The model can discover what is available while Operly keeps authority explicit.</p></div>
+          <div className="public-section-intro"><span className="eyebrow">Business capabilities</span><h2>Make the everyday work <em>easier to manage.</em></h2><p>Start with authorized workspaces, connected applications and supported workflows. Customer-facing websites, portals, booking and published business capabilities are directions under development; availability depends on configuration and permissions.</p></div>
           <div className="public-grid capability-grid">
             {capabilityCards.map((card) => <article key={card.eyebrow}><span className="capability-icon">{card.icon}</span><b>{card.eyebrow}</b><h3>{card.title}</h3><p>{card.body}</p><div className="capability-tags">{card.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></article>)}
           </div>
         </section>
 
         <section id="studio" className="public-operating-band">
-          <div className="public-band-copy"><span className="eyebrow">OPERLY Studio</span><h2>Don’t just ask AI to write code. <em>Ask it to build the thing.</em></h2><p>Studio gives agents a persistent software workspace with real source, build evidence, repair loops and previewable outcomes instead of disposable code blocks.</p><div className="studio-proof"><span>Persistent source</span><span>Isolated builds</span><span>Validation</span><span>Repair</span></div></div>
+          <div className="public-band-copy"><span className="eyebrow">Digital presence · in development</span><h2>One business, <em>online and accessible.</em></h2><p>Our Studio direction is to build and maintain business websites, web applications and customer portals using the same authorized business information. Publishing and generated software depend on supported runtime capabilities.</p><div className="studio-proof"><span>Business websites</span><span>Customer portals</span><span>Service catalogs</span><span>Preview and review</span></div></div>
           <div className="studio-flow">
-            <article><span>01</span><div><strong>Plan & understand</strong><p>Turn requirements into bounded work and acceptance criteria.</p></div></article>
-            <article><span>02</span><div><strong>Create real source</strong><p>Generate and edit durable project files, not throwaway snippets.</p></div></article>
-            <article><span>03</span><div><strong>Run & validate</strong><p>Build and test through isolated runtime boundaries.</p></div></article>
-            <article><span>04</span><div><strong>Repair & preview</strong><p>Use failure evidence to converge on a verified preview.</p></div></article>
+            <article><span>01</span><div><strong>Describe your business</strong><p>Define the services and information customers need.</p></div></article>
+            <article><span>02</span><div><strong>Build your presence</strong><p>Create and maintain customer-facing content and applications.</p></div></article>
+            <article><span>03</span><div><strong>Preview and validate</strong><p>Review the site or application before publishing.</p></div></article>
+            <article><span>04</span><div><strong>Publish with control</strong><p>Decide what customers and external agents may access.</p></div></article>
           </div>
         </section>
 
@@ -186,8 +187,8 @@ function Landing() {
         </section>
 
         <section className="public-model-band">
-          <div><span className="eyebrow">Model agnostic by design</span><h2>The model isn’t the operating system. <em>OPERLY is.</em></h2><p>Models can change while your context, permissions, capabilities and business state remain anchored to one operating layer.</p></div>
-          <div className="model-role-grid"><span>Reasoning</span><span>Planning</span><span>Coding</span><span>Validation</span><span>Repair</span><span>Specialist work</span></div>
+          <div><span className="eyebrow">For people and AI agents</span><h2>Let customers find you. <em>Let authorized agents act.</em></h2><p>Our direction is to publish business-controlled MCP capabilities over authorized APIs, so a compatible external agent can discover eligible services without bypassing business policies, approvals or customer privacy.</p></div>
+          <div className="model-role-grid"><span>Discover services</span><span>View availability</span><span>Request bookings</span><span>Customer support</span><span>Authorized operations</span><span>Auditable activity</span></div>
         </section>
 
         <section id="control" className="public-section control-section">
@@ -201,11 +202,11 @@ function Landing() {
         </section>
 
         <section id="use-cases" className="public-section use-case-section">
-          <div className="public-section-intro"><span className="eyebrow">Think in jobs, not AI products</span><h2>Ask OPERLY to <em>do the work.</em></h2><p>Different jobs can reuse the same governed context and capability foundation instead of becoming separate AI products.</p></div>
-          <div className="request-grid"><span>Check my calendar and email and tell me what needs attention.</span><span>Look through our leads and prepare the follow-ups.</span><span>Build a website for this business and let me keep editing it with you.</span><span>Read this attachment, understand the customer and update their record.</span><span>Use the tools available in this workspace to finish this task.</span><span>Take this software project, find the bug, fix it and validate the build.</span></div>
+          <div className="public-section-intro"><span className="eyebrow">Business use cases</span><h2>Put routine work <em>on a better workflow.</em></h2><p>Examples of the intended experience; individual jobs require eligible integrations and capabilities.</p></div>
+          <div className="request-grid"><span>Check my calendar and email and tell me what needs attention.</span><span>Look through our leads and prepare the follow-ups.</span><span>Build a website for this business and let me keep editing it with you.</span><span>Read this attachment, understand the customer and update their record.</span><span>Prepare next week’s appointment reminders for approval.</span><span>Publish our available services through an authorized business capability.</span></div>
         </section>
 
-        <section className="public-cta"><span className="eyebrow">One operating layer</span><h2>Stop giving AI isolated prompts.</h2><p>Bring together context, models, tools, approvals and business operations inside one authorized system.</p><div><a className="primary-button hero-button" href="/signup">Get started with OPERLY →</a><a className="secondary-button" href="/login">Sign in</a></div></section>
+        <section className="public-cta"><span className="eyebrow">One operating layer</span><h2>Make your business easier to operate.</h2><p>Bring your team, authorized tools and business workflows together with Operly.</p><div><a className="primary-button hero-button" href="/signup">Get started with OPERLY →</a><a className="secondary-button" href="/login">Sign in</a></div></section>
       </main>
       <PublicFooter />
     </div>

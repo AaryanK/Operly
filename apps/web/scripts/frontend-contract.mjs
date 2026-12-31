@@ -57,6 +57,10 @@ const [
 // Canonical routing and authenticated shell.
 assert(rootApp.includes('import { WorkspaceSafeApp } from "../workspace-lite/WorkspaceSafeApp";'), "React root must import the canonical authenticated shell");
 assert(!rootApp.includes("ProductApp"), "React root must not reintroduce the retired parallel ProductApp shell");
+const landingBrand = publicApp.slice(publicApp.indexOf("function Brand()"), publicApp.indexOf("function AuthVisual()"));
+assert(landingBrand.includes("Powered by DragonZpyder Industries"), "Public landing includes only the parent attribution");
+assert(!/dragonzpyder/i.test(landingBrand.replace("Powered by DragonZpyder Industries", "")), "Public product marketing must not cross-promote another product");
+assert(landingBrand.includes("Business operations platform") && landingBrand.includes("in development"), "Business positioning and roadmap boundaries must remain visible");
 for (const route of ["/account", "/personal", "/app", "/channels"]) {
   assert(rootApp.includes(`pathname === "${route}"`), `React root must route ${route} through the authenticated shell`);
 }
