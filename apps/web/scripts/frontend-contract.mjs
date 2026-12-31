@@ -144,7 +144,13 @@ assert(!apiMain.includes("WEB_STATIC"), "FastAPI must not depend on the removed 
 assert(!apiMain.includes('app.mount("/static"'), "Legacy static application mount must stay retired");
 assert(!apiMain.includes("approvals_router"), "Canonical API must not mount the retired pre-Kernel approvals router");
 assert(!dockerfile.includes("apps/web/static"), "Production image must not depend on apps/web/static");
-assert(dockerfile.includes("apps/web/public/operly-logo.png"), "Production logo source must come from Vite public assets");
+assert(dockerfile.includes("COPY --from=web-build /web/dist /app/apps/web/dist"), "Production must consume the Vite build");
+assert(!dockerfile.includes("optimize_logo.py"), "Production must not install image tooling to regenerate the logo");
+const publicLogo = await readFile(resolve(webRoot, "public/operly-logo.png"));
+assert(publicLogo.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])), "Public logo must be a PNG");
+assert(publicLogo.readUInt32BE(16) <= 512 && publicLogo.readUInt32BE(20) <= 512 && publicLogo.length < 350000, "Public logo must retain the production size bound");
+const sourceLogo = await readFile(resolve(webRoot, "assets/operly-logo-source.png"));
+assert(sourceLogo.length > publicLogo.length, "The original source logo must remain available for regeneration");
 
 // Current stylesheet entry must describe the live app, not deleted shell generations.
 for (const stylesheet of [

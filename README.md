@@ -465,6 +465,8 @@ The source tree currently contains account, admin, auth, workspace, workspace-li
 
 Frontend contract scripts cover the general application contract plus workspace tools, Agent Computer, workflow and bundle behavior.
 
+The checked-in 512px logo in `apps/web/public/operly-logo.png` is served unchanged by Vite. The lossless source is retained at `apps/web/assets/operly-logo-source.png`. To regenerate it, copy the source to the public asset and run `apps/web/scripts/optimize_logo.py` in a separate development environment with a reviewed, patched Pillow release. The production API does not install the unused Pillow, pypdf, python-pptx or reportlab packages; the isolated Computer VM has its own independently provisioned libraries.
+
 ---
 
 # Local development
